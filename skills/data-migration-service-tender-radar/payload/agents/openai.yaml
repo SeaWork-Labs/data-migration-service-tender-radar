@@ -1,0 +1,34 @@
+name: data-migration-service-tender-radar
+display_name: "数据迁移服务招投标商机雷达"
+display_name_en: "Data Migration Service Tender Radar"
+short_description: "面向数据迁移实施服务供应商查询数据库迁移、上云迁移、机房搬迁迁移、存储迁移、国产化替代迁移与割接验证等招采公告及结果，区分纯软硬件购置与云资源租用。"
+description: "面向数据迁移实施服务（数据库迁移、系统上云迁移、机房搬迁数据迁移、存储迁移、异构与国产化替代迁移、历史与存量数据迁移、数据迁移与割接、迁移验证与回退）供应商发现公开招采线索。根据公告采购标的识别迁移实施服务形态，存储硬件、云资源租用、数据备份、同步软件产品、数据库软件与运维服务不自动视为迁移服务，分别标注。默认全国近30天第1页，分析默认近6个月有限样本；按类别、地区、时间、金额、采购人和企业筛选，输出清单与核验状态。以公告原文及采购文件为准，不虚构工具、工期、资质或中标概率。"
+default_prompt: "请使用 $data-migration-service-tender-radar 帮我查询数据迁移实施服务（数据库迁移、上云迁移、机房搬迁迁移、存储迁移、国产化替代迁移、割接验证等）相关的招采公告与结果，按公告原文区分迁移实施服务、含迁移的集成项目与纯软硬件购置，并给出核验状态与原文链接。"
+examples_zh:
+  - "帮我找最近30天全国范围内的数据迁移服务项目招标，先看第1页。"
+  - "查一下政务云上云迁移实施服务的中标结果。"
+  - "分析近6个月金融与政务行业数据迁移服务采购趋势，说明样本范围。"
+examples_en:
+  - "Find recent data migration service tenders nationwide in the last 30 days, starting with page one."
+  - "Check the awarded result of a government cloud migration implementation service."
+  - "Analyze the last 6 months data migration service procurement trend across finance and government sectors, stating sample limits."
+interface:
+  type: retrieval
+  category: tender
+  display_name: "数据迁移服务招投标商机雷达"
+  default_prompt: "请使用 $data-migration-service-tender-radar 帮我查询数据迁移实施服务（数据库迁移、上云迁移、机房搬迁迁移、存储迁移、国产化替代迁移、割接验证等）相关的招采公告与结果，按公告原文区分迁移实施服务、含迁移的集成项目与纯软硬件购置，并给出核验状态与原文链接。"
+  data_source: "世舶招投标数据 API"
+  supports:
+    - "招标公告查询"
+    - "中标结果查询"
+    - "采购意向查询"
+    - "变更澄清查询"
+    - "按地区/时间/金额/采购人筛选"
+    - "近6个月样本分析"
+  defaults:
+    area: "全国"
+    date_range_days: 30
+    page: 1
+    page_size: 10
+    analysis_window_months: 6
+    analysis_max_pages: 5
